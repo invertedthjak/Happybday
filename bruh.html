@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a0a;
+            color: #d4d4d4;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(0deg, rgba(0,0,0,0.15) 0px, transparent 1px, transparent 2px, rgba(0,0,0,0.15) 3px),
+                repeating-linear-gradient(90deg, rgba(0,0,0,0.15) 0px, transparent 1px, transparent 2px, rgba(0,0,0,0.15) 3px);
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        .crt-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 4px;
+            z-index: 2;
+            animation: flicker 0.15s infinite;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.97; }
+            50% { opacity: 1; }
+            100% { opacity: 0.97; }
+        }
+
+        .container {
+            background: #1a1a1a;
+            border: 3px solid #4a0e4e;
+            border-radius: 0;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            margin: 20px auto;
+            box-shadow: 
+                0 0 20px rgba(138, 43, 226, 0.3),
+                inset 0 0 30px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px 20px;
+                margin: 10px auto;
+            }
+
+            h1 {
+                font-size: 1.8em;
+                letter-spacing: 2px;
+            }
+
+            .skull {
+                font-size: 2em;
+            }
+
+            .message {
+                font-size: 1em;
+            }
+
+            button {
+                padding: 12px 25px;
+                font-size: 0.9em;
+            }
+        }
+
+        .skull {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #8b4789;
+            text-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+        }
+
+        h1 {
+            color: #b19cd9;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-bottom: 2px solid #4a0e4e;
+            padding-bottom: 15px;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .date {
+            text-align: center;
+            color: #8b4789;
+            font-size: 0.9em;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .message {
+            font-size: 1.05em;
+            color: #d4d4d4;
+            line-height: 1.9;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .message p {
+            margin-bottom: 20px;
+        }
+
+        .sick-note {
+            background: #2a1a2a;
+            border: 2px dashed #4a0e4e;
+            padding: 20px;
+            margin: 30px 0;
+            font-size: 0.95em;
+            line-height: 1.8;
+        }
+
+        .sick-note::before {
+            content: '⚠️ NOTE:';
+            display: block;
+            color: #b19cd9;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .divider {
+            border: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #4a0e4e, transparent);
+            margin: 30px 0;
+        }
+
+        button {
+            background: #2a1a2a;
+            color: #b19cd9;
+            border: 2px solid #4a0e4e;
+            padding: 15px 35px;
+            font-size: 1em;
+            font-family: 'Courier New', monospace;
+            cursor: pointer;
+            margin: 25px auto;
+            display: block;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 0 10px rgba(138, 43, 226, 0.2);
+        }
+
+        button:hover {
+            background: #4a0e4e;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.6);
+            transform: scale(1.05);
+        }
+
+        #celebration {
+            display: none;
+            font-size: 1.2em;
+            color: #b19cd9;
+            margin-top: 25px;
+            text-align: center;
+            padding: 20px;
+            background: #2a1a2a;
+            border: 2px solid #4a0e4e;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(138, 43, 226, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(138, 43, 226, 0.6); }
+        }
+
+        .signature {
+            margin-top: 40px;
+            text-align: right;
+            font-style: italic;
+            color: #8b4789;
+            font-size: 1.1em;
+        }
+
+        .corner-decoration {
+            position: absolute;
+            font-size: 1.5em;
+            color: #4a0e4e;
+            opacity: 0.6;
+        }
+
+        .top-left { top: 10px; left: 10px; }
+        .top-right { top: 10px; right: 10px; }
+        .bottom-left { bottom: 10px; left: 10px; }
+        .bottom-right { bottom: 10px; right: 10px; }
+
+        .bats {
+            position: fixed;
+            color: #4a0e4e;
+            font-size: 1.5em;
+            animation: fly 15s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes fly {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(calc(100vw + 100px)); }
+        }
+    </style>
+</head>
+<body>
+    <div class="crt-effect"></div>
+    <div class="bats" style="top: 15%; animation-delay: 0s;">🦇</div>
+    <div class="bats" style="top: 40%; animation-delay: 5s;">🦇</div>
+    <div class="bats" style="top: 70%; animation-delay: 10s;">🦇</div>
+
+    <div class="container">
+        <div class="corner-decoration top-left">╔</div>
+        <div class="corner-decoration top-right">╗</div>
+        <div class="corner-decoration bottom-left">╚</div>
+        <div class="corner-decoration bottom-right">╝</div>
+
+        <div class="skull">💀🎂💀</div>
+        
+        <h1>Happy Birthday</h1>
+        
+        <div class="date">October 27, 2025</div>
+
+        <hr class="divider">
+
+        <div class="sick-note">
+            hey so i'm actually really sick right now which sucks because i wanted to do something better for your birthday. but i wasn't gonna let being sick stop me from at least making you something, even if it's just this weird little website lol
+        </div>
+
+        <div class="message">
+            <p>honestly i know we've only ever talked online but you've become such a good friend to me. like genuinely, talking to you makes my days better and i'm really grateful we crossed paths on the internet of all places.</p>
+            
+            <p>i hope today is amazing for you. you deserve to have a really good birthday with people who care about you (and hopefully some cake too because what's a birthday without cake?).</p>
+            
+            <p>anyway i'm gonna keep this short because i'm still feeling pretty rough, but i wanted you to know i'm thinking about you today. once i'm feeling better we should definitely hang out online and do something fun to celebrate properly.</p>
+            
+            <p>have the best day ever, seriously.</p>
+        </div>
+
+        <hr class="divider">
+
+        <button onclick="celebrate()">[ CLICK HERE ]</button>
+        
+        <div id="celebration">
+            ✧･ﾟ: *✧･ﾟ:*<br><br>
+            HAPPY BIRTHDAY!!!<br>
+            you're the best, hope this year is good to you<br><br>
+            ✧･ﾟ: *✧･ﾟ:*
+        </div>
+
+        <div class="signature">
+            - your online friend 🖤
+        </div>
+    </div>
+
+    <script>
+        function celebrate() {
+            const celebDiv = document.getElementById('celebration');
+            celebDiv.style.display = 'block';
+            
+            for (let i = 0; i < 30; i++) {
+                createSymbol();
+            }
+        }
+
+        function createSymbol() {
+            const symbols = ['✦', '✧', '⚝', '☆', '★', '◆', '◇'];
+            const symbol = document.createElement('div');
+            symbol.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            symbol.style.position = 'fixed';
+            symbol.style.left = Math.random() * 100 + '%';
+            symbol.style.top = Math.random() * 100 + '%';
+            symbol.style.color = '#b19cd9';
+            symbol.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            symbol.style.opacity = '0';
+            symbol.style.transition = 'all 2s ease-out';
+            symbol.style.pointerEvents = 'none';
+            symbol.style.zIndex = '999';
+            document.body.appendChild(symbol);
+            
+            setTimeout(() => {
+                symbol.style.opacity = '1';
+                symbol.style.transform = 'translateY(-50px) scale(1.5)';
+            }, 10);
+            
+            setTimeout(() => {
+                symbol.style.opacity = '0';
+            }, 1500);
+            
+            setTimeout(() => symbol.remove(), 2000);
+        }
+    </script>
+</body>
+</html>
